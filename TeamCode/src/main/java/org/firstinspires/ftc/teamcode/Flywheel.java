@@ -64,7 +64,10 @@ public class Flywheel {
             motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);   // coast down, don't slam the wheel
-            motor.setVelocityPIDFCoefficients(40, 0.01, 4, 14.5);
+            // F = 32767 / top speed in counts per second (6000 RPM x 28 / 60 = 2800) = about 11.7. Last year's 14.5 was
+            // too high: it pushed the wheel past the target (3343 when set to 3200), then P (40) yanked it back, so it
+            // kept swinging around the target and READY flashed. Old values, to go back: (40, 0.01, 4, 14.5)
+            motor.setVelocityPIDFCoefficients(15, 0.5, 0, 12);
             motor.setDirection(reversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
             if (System.nanoTime() - started > INIT_TOO_SLOW_NS) {
                 motor = null;
